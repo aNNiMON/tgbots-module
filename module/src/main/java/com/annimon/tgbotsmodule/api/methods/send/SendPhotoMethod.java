@@ -13,6 +13,7 @@ import org.telegram.telegrambots.meta.api.methods.send.SendPhoto;
 import org.telegram.telegrambots.meta.api.objects.InputFile;
 import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
+import org.telegram.telegrambots.meta.api.objects.ephemeral.EphemeralMessageParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.suggestedpost.SuggestedPostParameters;
@@ -246,6 +247,17 @@ public class SendPhotoMethod implements
     @Override
     public SendPhotoMethod setSuggestedPostParameters(SuggestedPostParameters parameters) {
         method.suggestedPostParameters(parameters);
+        return this;
+    }
+
+    @Override
+    public EphemeralMessageParameters getEphemeralMessageParameters() {
+        return method.build().getEphemeralMessageParameters();
+    }
+
+    @Override
+    public SendPhotoMethod setEphemeralMessageParameters(EphemeralMessageParameters parameters) {
+        method.ephemeralMessageParameters(parameters);
         return this;
     }
 

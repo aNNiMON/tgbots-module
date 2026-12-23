@@ -3,6 +3,7 @@ package com.annimon.tgbotsmodule.api.methods.send;
 import com.annimon.tgbotsmodule.api.methods.interfaces.AllowPaidBroadcastMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.BusinessConnectionMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.DirectMessageTopicMethod;
+import com.annimon.tgbotsmodule.api.methods.interfaces.EphemeralMessageParametersMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.LocationMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.MessageEffectMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.ProtectedContentMethod;
@@ -13,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 import org.telegram.telegrambots.meta.api.methods.send.SendLocation;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
+import org.telegram.telegrambots.meta.api.objects.ephemeral.EphemeralMessageParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.suggestedpost.SuggestedPostParameters;
@@ -25,6 +27,7 @@ public class SendLocationMethod implements
         MessageEffectMethod<SendLocationMethod, Message>,
         DirectMessageTopicMethod<SendLocationMethod, Message>,
         SuggestedPostParametersMethod<SendLocationMethod, Message>,
+        EphemeralMessageParametersMethod<SendLocationMethod, Message>,
         BusinessConnectionMethod<SendLocationMethod, Message> {
 
     private final SendLocation.SendLocationBuilder<?, ?> method;
@@ -241,6 +244,17 @@ public class SendLocationMethod implements
     @Override
     public SendLocationMethod setSuggestedPostParameters(SuggestedPostParameters parameters) {
         method.suggestedPostParameters(parameters);
+        return this;
+    }
+
+    @Override
+    public EphemeralMessageParameters getEphemeralMessageParameters() {
+        return method.build().getEphemeralMessageParameters();
+    }
+
+    @Override
+    public SendLocationMethod setEphemeralMessageParameters(EphemeralMessageParameters parameters) {
+        method.ephemeralMessageParameters(parameters);
         return this;
     }
 

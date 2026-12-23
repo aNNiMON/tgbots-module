@@ -1,5 +1,6 @@
 package com.annimon.tgbotsmodule.api.methods.updatingmessages;
 
+import com.annimon.tgbotsmodule.api.methods.interfaces.CaptionAboveMediaMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.CaptionMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.EphemeralMessageMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.InlineKeyboardMarkupMethod;
@@ -16,7 +17,8 @@ public class EditEphemeralMessageCaptionMethod implements
         EphemeralMessageMethod<EditEphemeralMessageCaptionMethod, Boolean>,
         InlineKeyboardMarkupMethod<EditEphemeralMessageCaptionMethod, Boolean>,
         ParseModeMethod<EditEphemeralMessageCaptionMethod, Boolean>,
-        CaptionMethod<EditEphemeralMessageCaptionMethod, Boolean> {
+        CaptionMethod<EditEphemeralMessageCaptionMethod, Boolean>,
+        CaptionAboveMediaMethod<EditEphemeralMessageCaptionMethod, Boolean> {
 
     private final EditEphemeralMessageCaption.EditEphemeralMessageCaptionBuilder<?, ?> method;
 
@@ -104,6 +106,17 @@ public class EditEphemeralMessageCaptionMethod implements
     @Override
     public EditEphemeralMessageCaptionMethod setCaption(String caption) {
         method.caption(caption);
+        return this;
+    }
+
+    @Override
+    public Boolean getShowCaptionAboveMedia() {
+        return method.build().getShowCaptionAboveMedia();
+    }
+
+    @Override
+    public EditEphemeralMessageCaptionMethod setShowCaptionAboveMedia(Boolean showCaptionAboveMedia) {
+        method.showCaptionAboveMedia(showCaptionAboveMedia);
         return this;
     }
 

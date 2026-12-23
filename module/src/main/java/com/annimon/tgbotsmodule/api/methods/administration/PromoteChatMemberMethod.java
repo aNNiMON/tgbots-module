@@ -184,6 +184,15 @@ public class PromoteChatMemberMethod implements ChatMemberMethod<PromoteChatMemb
         return this;
     }
 
+    public Boolean canSendWelcomeMessages() {
+        return method.build().getCanSendWelcomeMessages();
+    }
+
+    public PromoteChatMemberMethod setCanSendWelcomeMessages(Boolean canSendWelcomeMessages) {
+        method.canSendWelcomeMessages(canSendWelcomeMessages);
+        return this;
+    }
+
     public Boolean isAnonymous() {
         return method.build().getIsAnonymous();
     }

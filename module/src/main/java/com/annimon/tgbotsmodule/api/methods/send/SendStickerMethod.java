@@ -8,6 +8,7 @@ import org.jetbrains.annotations.NotNull;
 import org.telegram.telegrambots.meta.api.methods.send.SendSticker;
 import org.telegram.telegrambots.meta.api.objects.InputFile;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
+import org.telegram.telegrambots.meta.api.objects.ephemeral.EphemeralMessageParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.suggestedpost.SuggestedPostParameters;
@@ -192,6 +193,17 @@ public class SendStickerMethod implements
     @Override
     public SendStickerMethod setSuggestedPostParameters(SuggestedPostParameters parameters) {
         method.suggestedPostParameters(parameters);
+        return this;
+    }
+
+    @Override
+    public EphemeralMessageParameters getEphemeralMessageParameters() {
+        return method.build().getEphemeralMessageParameters();
+    }
+
+    @Override
+    public SendStickerMethod setEphemeralMessageParameters(EphemeralMessageParameters parameters) {
+        method.ephemeralMessageParameters(parameters);
         return this;
     }
 

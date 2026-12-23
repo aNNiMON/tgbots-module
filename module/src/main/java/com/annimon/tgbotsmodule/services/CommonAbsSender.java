@@ -23,6 +23,7 @@ import org.telegram.telegrambots.meta.api.methods.stickers.CreateNewStickerSet;
 import org.telegram.telegrambots.meta.api.methods.stickers.ReplaceStickerInSet;
 import org.telegram.telegrambots.meta.api.methods.stickers.SetStickerSetThumbnail;
 import org.telegram.telegrambots.meta.api.methods.stickers.UploadStickerFile;
+import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditEphemeralMessageMedia;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageMedia;
 import org.telegram.telegrambots.meta.api.objects.File;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
@@ -330,6 +331,24 @@ public abstract class CommonAbsSender extends OkHttpTelegramClient {
 
     public CompletableFuture<Serializable> callAsync(
             @NotNull EditMessageMedia method) {
+        return callApiMethodAsync(() -> {
+            preprocessMethod(method);
+            return executeAsync(method);
+        });
+    }
+
+    public Boolean call(@NotNull EditEphemeralMessageMedia method) {
+        try {
+            preprocessMethod(method);
+            return execute(method);
+        } catch (TelegramApiException e) {
+            handleTelegramApiException(e);
+            return false;
+        }
+    }
+
+    public CompletableFuture<Boolean> callAsync(
+            @NotNull EditEphemeralMessageMedia method) {
         return callApiMethodAsync(() -> {
             preprocessMethod(method);
             return executeAsync(method);
