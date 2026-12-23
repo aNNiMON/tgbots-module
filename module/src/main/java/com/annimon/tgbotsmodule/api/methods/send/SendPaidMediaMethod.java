@@ -2,7 +2,6 @@ package com.annimon.tgbotsmodule.api.methods.send;
 
 import com.annimon.tgbotsmodule.api.methods.interfaces.*;
 import com.annimon.tgbotsmodule.services.CommonAbsSender;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
@@ -15,18 +14,18 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.suggestedpost.SuggestedPostParameters;
 
 public class SendPaidMediaMethod implements
-        ChatMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        ProtectedContentMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        AllowPaidBroadcastMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        NotificationMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        ParseModeMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        ReplyParametersMessageMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        ReplyMarkupSupportedMessageMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        CaptionMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        CaptionAboveMediaMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        DirectMessageTopicMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        SuggestedPostParametersMethod<SendPaidMediaMethod, ArrayList<Message>>,
-        BusinessConnectionMethod<SendPaidMediaMethod, ArrayList<Message>> {
+        ChatMethod<SendPaidMediaMethod, Message>,
+        ProtectedContentMethod<SendPaidMediaMethod, Message>,
+        AllowPaidBroadcastMethod<SendPaidMediaMethod, Message>,
+        NotificationMethod<SendPaidMediaMethod, Message>,
+        ParseModeMethod<SendPaidMediaMethod, Message>,
+        ReplyParametersMessageMethod<SendPaidMediaMethod, Message>,
+        ReplyMarkupSupportedMessageMethod<SendPaidMediaMethod, Message>,
+        CaptionMethod<SendPaidMediaMethod, Message>,
+        CaptionAboveMediaMethod<SendPaidMediaMethod, Message>,
+        DirectMessageTopicMethod<SendPaidMediaMethod, Message>,
+        SuggestedPostParametersMethod<SendPaidMediaMethod, Message>,
+        BusinessConnectionMethod<SendPaidMediaMethod, Message> {
 
     private final SendPaidMedia.SendPaidMediaBuilder<?, ?> method;
 
@@ -245,22 +244,12 @@ public class SendPaidMediaMethod implements
     }
 
     @Override
-    public ArrayList<Message> call(@NotNull CommonAbsSender sender) {
-        return listToArrayList(sender.call(method.build()));
+    public Message call(@NotNull CommonAbsSender sender) {
+        return sender.call(method.build());
     }
 
     @Override
-    public CompletableFuture<ArrayList<Message>> callAsync(CommonAbsSender sender) {
-        return sender.callAsync(method.build()).thenApply(this::listToArrayList);
-    }
-
-    private ArrayList<Message> listToArrayList(List<Message> messages) {
-        if (messages == null) {
-            return new ArrayList<>();
-        }
-        if (messages instanceof ArrayList) {
-            return (ArrayList<Message>) messages;
-        }
-        return new ArrayList<>(messages);
+    public CompletableFuture<Message> callAsync(CommonAbsSender sender) {
+        return sender.callAsync(method.build());
     }
 }

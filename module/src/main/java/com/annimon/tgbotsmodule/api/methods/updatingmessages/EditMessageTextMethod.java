@@ -15,6 +15,7 @@ import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageTe
 import org.telegram.telegrambots.meta.api.objects.LinkPreviewOptions;
 import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
+import org.telegram.telegrambots.meta.api.objects.richtext.InputRichMessage;
 
 public class EditMessageTextMethod implements
         InlineOrChatMessageMethod<EditMessageTextMethod, Serializable>,
@@ -115,6 +116,19 @@ public class EditMessageTextMethod implements
     @Override
     public EditMessageTextMethod setText(@NotNull String text) {
         method.text(text);
+        // Clear rich message
+        method.richMessage(null);
+        return this;
+    }
+
+    public InputRichMessage getRichMessage() {
+        return method.build().getRichMessage();
+    }
+
+    public EditMessageTextMethod setRichMessage(@NotNull InputRichMessage richMessage) {
+        method.richMessage(richMessage);
+        // Clear text
+        method.text(null);
         return this;
     }
 

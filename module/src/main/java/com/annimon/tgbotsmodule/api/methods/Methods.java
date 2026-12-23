@@ -44,6 +44,7 @@ import org.telegram.telegrambots.meta.api.objects.inlinequery.result.InlineQuery
 import org.telegram.telegrambots.meta.api.objects.media.InputMedia;
 import org.telegram.telegrambots.meta.api.objects.passport.dataerror.PassportElementError;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardButton;
+import org.telegram.telegrambots.meta.api.objects.richtext.InputRichMessage;
 import org.telegram.telegrambots.meta.api.objects.stickers.InputSticker;
 import org.telegram.telegrambots.meta.api.objects.stickers.MaskPosition;
 
@@ -390,6 +391,27 @@ public final class Methods {
 
         public static UnpinAllChatMessagesMethod unpinAllChatMessages(long chatId) {
             return unpinAllChatMessages().setChatId(chatId);
+        }
+
+
+        public static AnswerChatJoinRequestQueryMethod answerChatJoinRequestQuery() {
+            return new AnswerChatJoinRequestQueryMethod();
+        }
+
+        public static AnswerChatJoinRequestQueryMethod answerChatJoinRequestQuery(@NotNull String chatJoinRequestQueryId,
+                                                                                  @NotNull String result) {
+            return answerChatJoinRequestQuery().setChatJoinRequestQueryId(chatJoinRequestQueryId).setResult(result);
+        }
+
+
+        public static SendChatJoinRequestWebAppMethod sendChatJoinRequestWebApp() {
+            return new SendChatJoinRequestWebAppMethod();
+        }
+
+        public static SendChatJoinRequestWebAppMethod sendChatJoinRequestWebApp(@NotNull String chatJoinRequestQueryId,
+                                                                                @NotNull String webAppUrl) {
+            return sendChatJoinRequestWebApp().setChatJoinRequestQueryId(chatJoinRequestQueryId)
+                    .setWebAppUrl(webAppUrl);
         }
 
 
@@ -1422,6 +1444,33 @@ public final class Methods {
 
     public static SendPhotoMethod sendPhoto(long chatId) {
         return sendPhoto().setChatId(chatId);
+    }
+
+
+    public static SendRichMessageMethod sendRichMessage() {
+        return new SendRichMessageMethod();
+    }
+
+    public static SendRichMessageMethod sendRichMessage(@NotNull String chatId, @NotNull InputRichMessage richMessage) {
+        return sendRichMessage().setChatId(chatId).setRichMessage(richMessage);
+    }
+
+    public static SendRichMessageMethod sendRichMessage(long chatId, @NotNull InputRichMessage richMessage) {
+        return sendRichMessage().setChatId(chatId).setRichMessage(richMessage);
+    }
+
+
+    public static SendRichMessageDraftMethod sendRichMessageDraft() {
+        return new SendRichMessageDraftMethod();
+    }
+
+    public static SendRichMessageDraftMethod sendRichMessageDraft(@NotNull String chatId,
+                                                                  @NotNull InputRichMessage richMessage) {
+        return sendRichMessageDraft().setChatId(chatId).setRichMessage(richMessage);
+    }
+
+    public static SendRichMessageDraftMethod sendRichMessageDraft(long chatId, @NotNull InputRichMessage richMessage) {
+        return sendRichMessageDraft().setChatId(chatId).setRichMessage(richMessage);
     }
 
 
