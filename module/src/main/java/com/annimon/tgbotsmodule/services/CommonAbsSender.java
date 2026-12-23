@@ -137,6 +137,25 @@ public abstract class CommonAbsSender extends OkHttpTelegramClient {
     }
 
     @Nullable
+    public Message call(@NotNull SendRichMessage method) {
+        try {
+            preprocessMethod(method);
+            return execute(method);
+        } catch (TelegramApiException e) {
+            handleTelegramApiException(e);
+            return null;
+        }
+    }
+
+    public CompletableFuture<Message> callAsync(
+            @NotNull SendRichMessage method) {
+        return callApiMethodAsync(() -> {
+            preprocessMethod(method);
+            return executeAsync(method);
+        });
+    }
+
+    @Nullable
     public Message call(@NotNull SendSticker method) {
         try {
             preprocessMethod(method);

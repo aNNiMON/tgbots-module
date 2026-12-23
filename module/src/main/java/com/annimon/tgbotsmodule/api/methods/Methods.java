@@ -7,6 +7,7 @@ import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerInlineQueryMetho
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerPreCheckoutQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerShippingQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerWebAppQueryMethod;
+import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerWidgetQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.SavePreparedKeyboardButtonMethod;
 import com.annimon.tgbotsmodule.api.methods.business.*;
 import com.annimon.tgbotsmodule.api.methods.forum.*;
@@ -1008,6 +1009,14 @@ public final class Methods {
             return getChatGifts().setChatId(chatId);
         }
 
+        public static GetUniqueGiftMethod getUniqueGift() {
+            return new GetUniqueGiftMethod();
+        }
+
+        public static GetUniqueGiftMethod getUniqueGift(@NotNull String name) {
+            return getUniqueGift().setName(name);
+        }
+
         public static GetUserGiftsMethod getUserGifts() {
             return new GetUserGiftsMethod();
         }
@@ -1028,12 +1037,83 @@ public final class Methods {
             return new ConvertGiftToStarsMethod();
         }
 
+        public static DeleteBusinessAccountGiftMethod deleteBusinessAccountGift() {
+            return new DeleteBusinessAccountGiftMethod();
+        }
+
+        public static DeleteBusinessAccountGiftMethod deleteBusinessAccountGift(@NotNull String businessConnectionId,
+                                                                                @NotNull String ownedGiftId) {
+            return deleteBusinessAccountGift().setBusinessConnectionId(businessConnectionId)
+                    .setOwnedGiftId(ownedGiftId);
+        }
+
         public static UpgradeGiftMethod upgradeGift() {
             return new UpgradeGiftMethod();
         }
 
         public static TransferGiftMethod transferGift() {
             return new TransferGiftMethod();
+        }
+    }
+
+    public static class Widgets {
+        private Widgets() { }
+
+        public static SendWidgetMethod sendWidget() {
+            return new SendWidgetMethod();
+        }
+
+        public static SendWidgetMethod sendWidget(@NotNull String chatId, @NotNull String html) {
+            return sendWidget().setChatId(chatId).setHtml(html);
+        }
+
+        public static SendWidgetMethod sendWidget(long chatId, @NotNull String html) {
+            return sendWidget().setChatId(chatId).setHtml(html);
+        }
+
+
+        public static SendSharedWidgetMethod sendSharedWidget() {
+            return new SendSharedWidgetMethod();
+        }
+
+        public static SendSharedWidgetMethod sendSharedWidget(@NotNull String chatId, @NotNull String widgetId) {
+            return sendSharedWidget().setChatId(chatId).setWidgetId(widgetId);
+        }
+
+        public static SendSharedWidgetMethod sendSharedWidget(long chatId, @NotNull String widgetId) {
+            return sendSharedWidget().setChatId(chatId).setWidgetId(widgetId);
+        }
+
+
+        public static EditMessageWidgetDataMethod editMessageWidgetData() {
+            return new EditMessageWidgetDataMethod();
+        }
+
+        public static EditMessageWidgetDataMethod editMessageWidgetData(@NotNull String chatId, int messageId) {
+            return editMessageWidgetData().setChatId(chatId).setMessageId(messageId);
+        }
+
+        public static EditMessageWidgetDataMethod editMessageWidgetData(long chatId, int messageId) {
+            return editMessageWidgetData().setChatId(chatId).setMessageId(messageId);
+        }
+
+
+        public static EditSharedWidgetDataMethod editSharedWidgetData() {
+            return new EditSharedWidgetDataMethod();
+        }
+
+        public static EditSharedWidgetDataMethod editSharedWidgetData(@NotNull String widgetId,
+                                                                      @NotNull String publicData) {
+            return editSharedWidgetData().setWidgetId(widgetId).setPublicData(publicData);
+        }
+
+
+        public static AnswerWidgetQueryMethod answerWidgetQuery() {
+            return new AnswerWidgetQueryMethod();
+        }
+
+        public static AnswerWidgetQueryMethod answerWidgetQuery(@NotNull String widgetQueryId) {
+            return answerWidgetQuery().setWidgetQueryId(widgetQueryId);
         }
     }
 
@@ -1088,6 +1168,11 @@ public final class Methods {
 
     public static GetChatMethod getChat(long chatId) {
         return getChat().setChatId(chatId);
+    }
+
+
+    public static GetChatShareThemeBackdropsMethod getChatShareThemeBackdrops() {
+        return new GetChatShareThemeBackdropsMethod();
     }
 
 
