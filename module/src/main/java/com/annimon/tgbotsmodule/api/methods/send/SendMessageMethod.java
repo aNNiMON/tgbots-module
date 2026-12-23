@@ -138,7 +138,7 @@ public class SendMessageMethod implements
 
     @Override
     public SendMessageMethod setEntities(List<MessageEntity> entities) {
-        method.build().setEntities(entities);
+        method.entities(entities);
         return this;
     }
 
