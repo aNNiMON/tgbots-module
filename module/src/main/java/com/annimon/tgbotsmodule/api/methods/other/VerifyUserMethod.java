@@ -2,9 +2,11 @@ package com.annimon.tgbotsmodule.api.methods.other;
 
 import com.annimon.tgbotsmodule.api.methods.interfaces.UserMethod;
 import com.annimon.tgbotsmodule.services.CommonAbsSender;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 import org.telegram.telegrambots.meta.api.methods.verification.VerifyUser;
+import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 
 public class VerifyUserMethod implements UserMethod<VerifyUserMethod, Boolean> {
 
@@ -35,6 +37,24 @@ public class VerifyUserMethod implements UserMethod<VerifyUserMethod, Boolean> {
 
     public VerifyUserMethod setCustomDescription(String description) {
         method.customDescription(description);
+        return this;
+    }
+
+    public String getCustomDescriptionParseMode() {
+        return method.build().getCustomDescriptionParseMode();
+    }
+
+    public VerifyUserMethod setCustomDescriptionParseMode(String parseMode) {
+        method.customDescriptionParseMode(parseMode);
+        return this;
+    }
+
+    public List<MessageEntity> getCustomDescriptionEntities() {
+        return method.build().getCustomDescriptionEntities();
+    }
+
+    public VerifyUserMethod setCustomDescriptionEntities(List<MessageEntity> entities) {
+        method.customDescriptionEntities(entities);
         return this;
     }
 
