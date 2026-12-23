@@ -6,6 +6,7 @@ import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerInlineQueryMetho
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerPreCheckoutQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerShippingQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerWebAppQueryMethod;
+import com.annimon.tgbotsmodule.api.methods.answerqueries.SavePreparedKeyboardButtonMethod;
 import com.annimon.tgbotsmodule.api.methods.business.*;
 import com.annimon.tgbotsmodule.api.methods.forum.*;
 import com.annimon.tgbotsmodule.api.methods.games.GetGameHighScoresMethod;
@@ -17,6 +18,7 @@ import com.annimon.tgbotsmodule.api.methods.invoices.EditUserStarSubscriptionMet
 import com.annimon.tgbotsmodule.api.methods.invoices.GetStarTransactionsMethod;
 import com.annimon.tgbotsmodule.api.methods.invoices.RefundStarPaymentMethod;
 import com.annimon.tgbotsmodule.api.methods.invoices.SendInvoiceMethod;
+import com.annimon.tgbotsmodule.api.methods.managed.*;
 import com.annimon.tgbotsmodule.api.methods.other.*;
 import com.annimon.tgbotsmodule.api.methods.polls.SendPollMethod;
 import com.annimon.tgbotsmodule.api.methods.polls.StopPollMethod;
@@ -40,6 +42,7 @@ import org.telegram.telegrambots.meta.api.objects.commands.scope.BotCommandScope
 import org.telegram.telegrambots.meta.api.objects.inlinequery.result.InlineQueryResult;
 import org.telegram.telegrambots.meta.api.objects.media.InputMedia;
 import org.telegram.telegrambots.meta.api.objects.passport.dataerror.PassportElementError;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardButton;
 import org.telegram.telegrambots.meta.api.objects.stickers.InputSticker;
 import org.telegram.telegrambots.meta.api.objects.stickers.MaskPosition;
 
@@ -643,6 +646,27 @@ public final class Methods {
 
         public static SetGameScoreMethod setGameScore() {
             return new SetGameScoreMethod();
+        }
+    }
+
+    public static class ManagedBots {
+        private ManagedBots() { }
+
+        public static GetManagedBotTokenMethod getManagedBotToken() {
+            return new GetManagedBotTokenMethod();
+        }
+
+        public static GetManagedBotTokenMethod getManagedBotToken(long userId) {
+            return getManagedBotToken().setUserId(userId);
+        }
+
+
+        public static ReplaceManagedBotTokenMethod replaceManagedBotToken() {
+            return new ReplaceManagedBotTokenMethod();
+        }
+
+        public static ReplaceManagedBotTokenMethod replaceManagedBotToken(long userId) {
+            return replaceManagedBotToken().setUserId(userId);
         }
     }
 
@@ -1704,6 +1728,15 @@ public final class Methods {
     public static AnswerWebAppQueryMethod answerWebAppQuery(@NotNull String webAppQueryId,
                                                             @NotNull InlineQueryResult queryResult) {
         return answerWebAppQuery().setWebAppQueryId(webAppQueryId).setQueryResult(queryResult);
+    }
+
+    public static SavePreparedKeyboardButtonMethod savePreparedKeyboardButton() {
+        return new SavePreparedKeyboardButtonMethod();
+    }
+
+    public static SavePreparedKeyboardButtonMethod savePreparedKeyboardButton(long userId,
+                                                                              @NotNull KeyboardButton button) {
+        return savePreparedKeyboardButton().setUserId(userId).setButton(button);
     }
 
     public static VerifyChatMethod verifyChat() {

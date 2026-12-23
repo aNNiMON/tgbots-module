@@ -8,6 +8,7 @@ import com.annimon.tgbotsmodule.api.methods.interfaces.ProtectedContentMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.ReplyMarkupSupportedMessageMethod;
 import com.annimon.tgbotsmodule.services.CommonAbsSender;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
@@ -196,12 +197,53 @@ public class SendPollMethod implements
         return this;
     }
 
-    public Integer getCorrectOptionId() {
-        return method.build().getCorrectOptionId();
+    public List<Integer> getCorrectOptionIds() {
+        return method.build().getCorrectOptionIds();
     }
 
     public SendPollMethod setCorrectOptionId(Integer correctOptionId) {
-        method.correctOptionId(correctOptionId);
+        method.correctOptionIds(correctOptionId == null ? null : Collections.singletonList(correctOptionId));
+        return this;
+    }
+
+    public SendPollMethod setCorrectOptionIds(List<Integer> correctOptionIds) {
+        method.correctOptionIds(correctOptionIds);
+        return this;
+    }
+
+    public Boolean getAllowsRevoting() {
+        return method.build().getAllowsRevoting();
+    }
+
+    public SendPollMethod setAllowsRevoting(Boolean allowsRevoting) {
+        method.allowsRevoting(allowsRevoting);
+        return this;
+    }
+
+    public Boolean getShuffleOptions() {
+        return method.build().getShuffleOptions();
+    }
+
+    public SendPollMethod setShuffleOptions(Boolean shuffleOptions) {
+        method.shuffleOptions(shuffleOptions);
+        return this;
+    }
+
+    public Boolean getAllowAddingOptions() {
+        return method.build().getAllowAddingOptions();
+    }
+
+    public SendPollMethod setAllowAddingOptions(Boolean allowAddingOptions) {
+        method.allowAddingOptions(allowAddingOptions);
+        return this;
+    }
+
+    public Boolean getHideResultsUntilCloses() {
+        return method.build().getHideResultsUntilCloses();
+    }
+
+    public SendPollMethod setHideResultsUntilCloses(Boolean hideResultsUntilCloses) {
+        method.hideResultsUntilCloses(hideResultsUntilCloses);
         return this;
     }
 
@@ -238,6 +280,33 @@ public class SendPollMethod implements
 
     public SendPollMethod setExplanation(String explanation) {
         method.explanation(explanation);
+        return this;
+    }
+
+    public String getDescription() {
+        return method.build().getDescription();
+    }
+
+    public SendPollMethod setDescription(String description) {
+        method.description(description);
+        return this;
+    }
+
+    public String getDescriptionParseMode() {
+        return method.build().getDescriptionParseMode();
+    }
+
+    public SendPollMethod setDescriptionParseMode(String parseMode) {
+        method.descriptionParseMode(parseMode);
+        return this;
+    }
+
+    public List<MessageEntity> getDescriptionEntities() {
+        return method.build().getDescriptionEntities();
+    }
+
+    public SendPollMethod setDescriptionEntities(List<MessageEntity> descriptionEntities) {
+        method.descriptionEntities(descriptionEntities);
         return this;
     }
 
