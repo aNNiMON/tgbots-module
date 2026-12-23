@@ -1573,6 +1573,119 @@ public final class Methods {
     }
 
 
+    public static DeleteEphemeralMessageMethod deleteEphemeralMessage() {
+        return new DeleteEphemeralMessageMethod();
+    }
+
+    public static DeleteEphemeralMessageMethod deleteEphemeralMessage(@NotNull String chatId,
+                                                                      long receiverUserId,
+                                                                      int ephemeralMessageId) {
+        return deleteEphemeralMessage().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId);
+    }
+
+    public static DeleteEphemeralMessageMethod deleteEphemeralMessage(long chatId,
+                                                                      long receiverUserId,
+                                                                      int ephemeralMessageId) {
+        return deleteEphemeralMessage().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId);
+    }
+
+
+    public static EditEphemeralMessageCaptionMethod editEphemeralMessageCaption() {
+        return new EditEphemeralMessageCaptionMethod();
+    }
+
+    public static EditEphemeralMessageCaptionMethod editEphemeralMessageCaption(@NotNull String chatId,
+                                                                                long receiverUserId,
+                                                                                int ephemeralMessageId) {
+        return editEphemeralMessageCaption().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId);
+    }
+
+    public static EditEphemeralMessageCaptionMethod editEphemeralMessageCaption(long chatId,
+                                                                                long receiverUserId,
+                                                                                int ephemeralMessageId) {
+        return editEphemeralMessageCaption().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId);
+    }
+
+
+    public static EditEphemeralMessageMediaMethod editEphemeralMessageMedia() {
+        return new EditEphemeralMessageMediaMethod();
+    }
+
+    public static EditEphemeralMessageMediaMethod editEphemeralMessageMedia(@NotNull String chatId,
+                                                                            long receiverUserId,
+                                                                            int ephemeralMessageId,
+                                                                            @NotNull InputMedia media) {
+        return editEphemeralMessageMedia().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId)
+                .setMedia(media);
+    }
+
+    public static EditEphemeralMessageMediaMethod editEphemeralMessageMedia(long chatId,
+                                                                            long receiverUserId,
+                                                                            int ephemeralMessageId,
+                                                                            @NotNull InputMedia media) {
+        return editEphemeralMessageMedia().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId)
+                .setMedia(media);
+    }
+
+
+    public static EditEphemeralMessageReplyMarkupMethod editEphemeralMessageReplyMarkup() {
+        return new EditEphemeralMessageReplyMarkupMethod();
+    }
+
+    public static EditEphemeralMessageReplyMarkupMethod editEphemeralMessageReplyMarkup(@NotNull String chatId,
+                                                                                        long receiverUserId,
+                                                                                        int ephemeralMessageId) {
+        return editEphemeralMessageReplyMarkup().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId);
+    }
+
+    public static EditEphemeralMessageReplyMarkupMethod editEphemeralMessageReplyMarkup(long chatId,
+                                                                                        long receiverUserId,
+                                                                                        int ephemeralMessageId) {
+        return editEphemeralMessageReplyMarkup().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId);
+    }
+
+
+    public static EditEphemeralMessageTextMethod editEphemeralMessageText() {
+        return new EditEphemeralMessageTextMethod();
+    }
+
+    public static EditEphemeralMessageTextMethod editEphemeralMessageText(@NotNull String chatId,
+                                                                          long receiverUserId,
+                                                                          int ephemeralMessageId,
+                                                                          @NotNull String text) {
+        return editEphemeralMessageText().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId)
+                .setText(text);
+    }
+
+    public static EditEphemeralMessageTextMethod editEphemeralMessageText(long chatId,
+                                                                          long receiverUserId,
+                                                                          int ephemeralMessageId,
+                                                                          @NotNull String text) {
+        return editEphemeralMessageText().setChatId(chatId)
+                .setReceiverUserId(receiverUserId)
+                .setEphemeralMessageId(ephemeralMessageId)
+                .setText(text);
+    }
+
+
     public static EditMessageCaptionMethod editMessageCaption() {
         return new EditMessageCaptionMethod();
     }
