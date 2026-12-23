@@ -9,6 +9,7 @@ import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.LinkPreviewOptions;
 import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
+import org.telegram.telegrambots.meta.api.objects.ephemeral.EphemeralMessageParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.suggestedpost.SuggestedPostParameters;
@@ -23,6 +24,7 @@ public class SendMessageMethod implements
         MessageEffectMethod<SendMessageMethod, Message>,
         DirectMessageTopicMethod<SendMessageMethod, Message>,
         SuggestedPostParametersMethod<SendMessageMethod, Message>,
+        EphemeralMessageParametersMethod<SendMessageMethod, Message>,
         BusinessConnectionMethod<SendMessageMethod, Message> {
 
     private final SendMessage.SendMessageBuilder<?, ?> method;
@@ -238,6 +240,17 @@ public class SendMessageMethod implements
     @Override
     public SendMessageMethod setSuggestedPostParameters(SuggestedPostParameters parameters) {
         method.suggestedPostParameters(parameters);
+        return this;
+    }
+
+    @Override
+    public EphemeralMessageParameters getEphemeralMessageParameters() {
+        return method.build().getEphemeralMessageParameters();
+    }
+
+    @Override
+    public SendMessageMethod setEphemeralMessageParameters(EphemeralMessageParameters parameters) {
+        method.ephemeralMessageParameters(parameters);
         return this;
     }
 

@@ -3,6 +3,7 @@ package com.annimon.tgbotsmodule.api.methods.send;
 import com.annimon.tgbotsmodule.api.methods.interfaces.AllowPaidBroadcastMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.BusinessConnectionMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.DirectMessageTopicMethod;
+import com.annimon.tgbotsmodule.api.methods.interfaces.EphemeralMessageParametersMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.MessageEffectMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.ProtectedContentMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.ReplyMarkupMethod;
@@ -13,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 import org.telegram.telegrambots.meta.api.methods.send.SendRichMessage;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
+import org.telegram.telegrambots.meta.api.objects.ephemeral.EphemeralMessageParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.richtext.InputRichMessage;
@@ -26,6 +28,7 @@ public class SendRichMessageMethod implements
         MessageEffectMethod<SendRichMessageMethod, Message>,
         DirectMessageTopicMethod<SendRichMessageMethod, Message>,
         SuggestedPostParametersMethod<SendRichMessageMethod, Message>,
+        EphemeralMessageParametersMethod<SendRichMessageMethod, Message>,
         BusinessConnectionMethod<SendRichMessageMethod, Message> {
 
     private final SendRichMessage.SendRichMessageBuilder<?, ?> method;
@@ -171,6 +174,17 @@ public class SendRichMessageMethod implements
     @Override
     public SendRichMessageMethod setSuggestedPostParameters(SuggestedPostParameters parameters) {
         method.suggestedPostParameters(parameters);
+        return this;
+    }
+
+    @Override
+    public EphemeralMessageParameters getEphemeralMessageParameters() {
+        return method.build().getEphemeralMessageParameters();
+    }
+
+    @Override
+    public SendRichMessageMethod setEphemeralMessageParameters(EphemeralMessageParameters parameters) {
+        method.ephemeralMessageParameters(parameters);
         return this;
     }
 

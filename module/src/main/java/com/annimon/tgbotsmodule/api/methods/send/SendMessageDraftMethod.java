@@ -87,6 +87,24 @@ public class SendMessageDraftMethod implements
         return this;
     }
 
+    public Boolean getCanStop() {
+        return method.build().getCanStop();
+    }
+
+    public SendMessageDraftMethod setCanStop(Boolean canStop) {
+        method.canStop(canStop);
+        return this;
+    }
+
+    public Boolean getKeepOnStop() {
+        return method.build().getKeepOnStop();
+    }
+
+    public SendMessageDraftMethod setKeepOnStop(Boolean keepOnStop) {
+        method.keepOnStop(keepOnStop);
+        return this;
+    }
+
     @Override
     public Boolean call(@NotNull CommonAbsSender sender) {
         return sender.call(method.build());

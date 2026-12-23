@@ -3,6 +3,7 @@ package com.annimon.tgbotsmodule.api.methods.send;
 import com.annimon.tgbotsmodule.api.methods.interfaces.AllowPaidBroadcastMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.BusinessConnectionMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.DirectMessageTopicMethod;
+import com.annimon.tgbotsmodule.api.methods.interfaces.EphemeralMessageParametersMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.LocationMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.MessageEffectMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.ProtectedContentMethod;
@@ -13,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 import org.telegram.telegrambots.meta.api.methods.send.SendVenue;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
+import org.telegram.telegrambots.meta.api.objects.ephemeral.EphemeralMessageParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.suggestedpost.SuggestedPostParameters;
@@ -25,6 +27,7 @@ public class SendVenueMethod implements
         MessageEffectMethod<SendVenueMethod, Message>,
         DirectMessageTopicMethod<SendVenueMethod, Message>,
         SuggestedPostParametersMethod<SendVenueMethod, Message>,
+        EphemeralMessageParametersMethod<SendVenueMethod, Message>,
         BusinessConnectionMethod<SendVenueMethod, Message> {
 
     private final SendVenue.SendVenueBuilder<?, ?> method;
@@ -259,6 +262,17 @@ public class SendVenueMethod implements
     @Override
     public SendVenueMethod setSuggestedPostParameters(SuggestedPostParameters parameters) {
         method.suggestedPostParameters(parameters);
+        return this;
+    }
+
+    @Override
+    public EphemeralMessageParameters getEphemeralMessageParameters() {
+        return method.build().getEphemeralMessageParameters();
+    }
+
+    @Override
+    public SendVenueMethod setEphemeralMessageParameters(EphemeralMessageParameters parameters) {
+        method.ephemeralMessageParameters(parameters);
         return this;
     }
 

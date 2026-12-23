@@ -5,6 +5,7 @@ import com.annimon.tgbotsmodule.api.methods.interfaces.BusinessConnectionMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.CaptionAboveMediaMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.CaptionMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.DirectMessageTopicMethod;
+import com.annimon.tgbotsmodule.api.methods.interfaces.EphemeralMessageParametersMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.InputFileMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.MessageEffectMethod;
 import com.annimon.tgbotsmodule.api.methods.interfaces.ParseModeMethod;
@@ -21,6 +22,7 @@ import org.telegram.telegrambots.meta.api.methods.send.SendLivePhoto;
 import org.telegram.telegrambots.meta.api.objects.InputFile;
 import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
+import org.telegram.telegrambots.meta.api.objects.ephemeral.EphemeralMessageParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.suggestedpost.SuggestedPostParameters;
@@ -38,6 +40,7 @@ public class SendLivePhotoMethod implements
         MessageEffectMethod<SendLivePhotoMethod, Message>,
         DirectMessageTopicMethod<SendLivePhotoMethod, Message>,
         SuggestedPostParametersMethod<SendLivePhotoMethod, Message>,
+        EphemeralMessageParametersMethod<SendLivePhotoMethod, Message>,
         BusinessConnectionMethod<SendLivePhotoMethod, Message> {
 
     private final SendLivePhoto.SendLivePhotoBuilder<?, ?> method;
@@ -249,6 +252,17 @@ public class SendLivePhotoMethod implements
     @Override
     public SendLivePhotoMethod setSuggestedPostParameters(SuggestedPostParameters parameters) {
         method.suggestedPostParameters(parameters);
+        return this;
+    }
+
+    @Override
+    public EphemeralMessageParameters getEphemeralMessageParameters() {
+        return method.build().getEphemeralMessageParameters();
+    }
+
+    @Override
+    public SendLivePhotoMethod setEphemeralMessageParameters(EphemeralMessageParameters parameters) {
+        method.ephemeralMessageParameters(parameters);
         return this;
     }
 

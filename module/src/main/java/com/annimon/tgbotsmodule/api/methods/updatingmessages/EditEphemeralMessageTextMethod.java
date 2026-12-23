@@ -12,6 +12,7 @@ import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditEphemeral
 import org.telegram.telegrambots.meta.api.objects.LinkPreviewOptions;
 import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
+import org.telegram.telegrambots.meta.api.objects.richtext.InputRichMessage;
 
 public class EditEphemeralMessageTextMethod implements
         EphemeralMessageMethod<EditEphemeralMessageTextMethod, Boolean>,
@@ -105,6 +106,19 @@ public class EditEphemeralMessageTextMethod implements
     @Override
     public EditEphemeralMessageTextMethod setText(@NotNull String text) {
         method.text(text);
+        // Clear rich message
+        method.richMessage(null);
+        return this;
+    }
+
+    public InputRichMessage getRichMessage() {
+        return method.build().getRichMessage();
+    }
+
+    public EditEphemeralMessageTextMethod setRichMessage(@NotNull InputRichMessage richMessage) {
+        method.richMessage(richMessage);
+        // Clear text
+        method.text(null);
         return this;
     }
 
