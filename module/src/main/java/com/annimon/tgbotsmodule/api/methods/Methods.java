@@ -2,6 +2,7 @@ package com.annimon.tgbotsmodule.api.methods;
 
 import com.annimon.tgbotsmodule.api.methods.administration.*;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerCallbackQueryMethod;
+import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerGuestQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerInlineQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerPreCheckoutQueryMethod;
 import com.annimon.tgbotsmodule.api.methods.answerqueries.AnswerShippingQueryMethod;
@@ -652,6 +653,25 @@ public final class Methods {
     public static class ManagedBots {
         private ManagedBots() { }
 
+        public static GetManagedBotAccessSettingsMethod getManagedBotAccessSettings() {
+            return new GetManagedBotAccessSettingsMethod();
+        }
+
+        public static GetManagedBotAccessSettingsMethod getManagedBotAccessSettings(long userId) {
+            return getManagedBotAccessSettings().setUserId(userId);
+        }
+
+
+        public static SetManagedBotAccessSettingsMethod setManagedBotAccessSettings() {
+            return new SetManagedBotAccessSettingsMethod();
+        }
+
+        public static SetManagedBotAccessSettingsMethod setManagedBotAccessSettings(long userId,
+                                                                                    boolean isAccessRestricted) {
+            return setManagedBotAccessSettings().setUserId(userId).setIsAccessRestricted(isAccessRestricted);
+        }
+
+
         public static GetManagedBotTokenMethod getManagedBotToken() {
             return new GetManagedBotTokenMethod();
         }
@@ -1131,6 +1151,15 @@ public final class Methods {
     }
 
 
+    public static GetUserPersonalChatMessagesMethod getUserPersonalChatMessages() {
+        return new GetUserPersonalChatMessagesMethod();
+    }
+
+    public static GetUserPersonalChatMessagesMethod getUserPersonalChatMessages(long userId, int limit) {
+        return getUserPersonalChatMessages().setUserId(userId).setLimit(limit);
+    }
+
+
     public static GetUserProfileAudiosMethod getUserProfileAudios() {
         return new GetUserProfileAudiosMethod();
     }
@@ -1315,6 +1344,19 @@ public final class Methods {
 
     public static SendDocumentMethod sendDocument(long chatId) {
         return sendDocument().setChatId(chatId);
+    }
+
+
+    public static SendLivePhotoMethod sendLivePhoto() {
+        return new SendLivePhotoMethod();
+    }
+
+    public static SendLivePhotoMethod sendLivePhoto(@NotNull String chatId) {
+        return sendLivePhoto().setChatId(chatId);
+    }
+
+    public static SendLivePhotoMethod sendLivePhoto(long chatId) {
+        return sendLivePhoto().setChatId(chatId);
     }
 
 
@@ -1698,6 +1740,32 @@ public final class Methods {
     }
 
 
+    public static DeleteMessageReactionMethod deleteMessageReaction() {
+        return new DeleteMessageReactionMethod();
+    }
+
+    public static DeleteMessageReactionMethod deleteMessageReaction(@NotNull String chatId, int messageId) {
+        return deleteMessageReaction().setChatId(chatId).setMessageId(messageId);
+    }
+
+    public static DeleteMessageReactionMethod deleteMessageReaction(long chatId, int messageId) {
+        return deleteMessageReaction().setChatId(chatId).setMessageId(messageId);
+    }
+
+
+    public static DeleteAllMessageReactionsMethod deleteAllMessageReactions() {
+        return new DeleteAllMessageReactionsMethod();
+    }
+
+    public static DeleteAllMessageReactionsMethod deleteAllMessageReactions(@NotNull String chatId) {
+        return deleteAllMessageReactions().setChatId(chatId);
+    }
+
+    public static DeleteAllMessageReactionsMethod deleteAllMessageReactions(long chatId) {
+        return deleteAllMessageReactions().setChatId(chatId);
+    }
+
+
     public static AnswerCallbackQueryMethod answerCallbackQuery() {
         return new AnswerCallbackQueryMethod();
     }
@@ -1728,6 +1796,15 @@ public final class Methods {
     public static AnswerWebAppQueryMethod answerWebAppQuery(@NotNull String webAppQueryId,
                                                             @NotNull InlineQueryResult queryResult) {
         return answerWebAppQuery().setWebAppQueryId(webAppQueryId).setQueryResult(queryResult);
+    }
+
+    public static AnswerGuestQueryMethod answerGuestQuery() {
+        return new AnswerGuestQueryMethod();
+    }
+
+    public static AnswerGuestQueryMethod answerGuestQuery(@NotNull String guestQueryId,
+                                                          @NotNull InlineQueryResult result) {
+        return answerGuestQuery().setGuestQueryId(guestQueryId).setResult(result);
     }
 
     public static SavePreparedKeyboardButtonMethod savePreparedKeyboardButton() {

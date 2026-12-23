@@ -17,6 +17,7 @@ import org.telegram.telegrambots.meta.api.methods.polls.SendPoll;
 import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.ReplyParameters;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
+import org.telegram.telegrambots.meta.api.objects.polls.input.InputPollMedia;
 import org.telegram.telegrambots.meta.api.objects.polls.input.InputPollOption;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 
@@ -380,6 +381,44 @@ public class SendPollMethod implements
     @Override
     public SendPollMethod setAllowPaidBroadcast(Boolean flag) {
         method.allowPaidBroadcast(flag);
+        return this;
+    }
+
+    public InputPollMedia getMedia() {
+        return method.build().getMedia();
+    }
+
+    public SendPollMethod setMedia(InputPollMedia media) {
+        method.media(media);
+        return this;
+    }
+
+    public InputPollMedia getExplanationMedia() {
+        return method.build().getExplanationMedia();
+    }
+
+    public SendPollMethod setExplanationMedia(InputPollMedia explanationMedia) {
+        method.explanationMedia(explanationMedia);
+        return this;
+    }
+
+    public Boolean getMembersOnly() {
+        return method.build().getMembersOnly();
+    }
+
+    public SendPollMethod setMembersOnly(Boolean membersOnly) {
+        method.membersOnly(membersOnly);
+        return this;
+    }
+
+    public List<String> getCountryCodes() {
+        return method.build().getCountryCodes();
+    }
+
+    public SendPollMethod setCountryCodes(@NotNull List<String> countryCodes) {
+        // Builder appends to the list
+        method.clearCountryCodes();
+        method.countryCodes(countryCodes);
         return this;
     }
 

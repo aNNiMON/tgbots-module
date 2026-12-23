@@ -32,6 +32,15 @@ public class GetChatAdministratorsMethod implements
         return this;
     }
 
+    public Boolean getReturnBots() {
+        return method.build().getReturnBots();
+    }
+
+    public GetChatAdministratorsMethod setReturnBots(Boolean returnBots) {
+        method.returnBots(returnBots);
+        return this;
+    }
+
     @Override
     public ArrayList<ChatMember> call(@NotNull CommonAbsSender sender) {
         return sender.call(method.build());
