@@ -72,7 +72,7 @@ public class SendMessageDraftMethod implements
 
     @Override
     public SendMessageDraftMethod setEntities(List<MessageEntity> entities) {
-        method.build().setEntities(entities);
+        method.entities(entities);
         return this;
     }
 
