@@ -26,9 +26,9 @@ public class YamlConfigFactory extends YAMLFactory {
 
     @Override
     protected Reader _createReader(InputStream in, JsonEncoding enc,
-                                   IOContext ctxt) {
+                                   IOContext ctxt, int streamReadFeatures) {
         try {
-            return wrap(super._createReader(in, enc, ctxt));
+            return wrap(super._createReader(in, enc, ctxt, streamReadFeatures));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
